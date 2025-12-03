@@ -103,9 +103,9 @@ function DonationForm({ onDonationsUpdate, onMachinesSummaryUpdate }) {
   // helper function to fetch machines summary
   const fetchMachinesSummary = () => {
     axios
-      .get(`${API_URL}/donations/machines/summary`)
+      .get(`${API_URL}/donations/machines-summary`)
       .then((response) => {
-        console.log('Fetched data for /donations/machines/summary:', response.data);
+        console.log('Fetched data for /donations/machines-summary:', response.data);
         onMachinesSummaryUpdate(response.data);
       })
       .catch((error) => {

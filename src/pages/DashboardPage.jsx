@@ -24,7 +24,7 @@ const DashboardPage = ({ onNavigateToForm, onNavigateToReport, onLogout, donatio
 
   const fetchMachinesSummary = async () => {
     try {
-      const res = await axios.get(`${API_URL}/donations/machines/summary`);
+      const res = await axios.get(`${API_URL}/donations/machines-summary`);
       setMachinesSummary(res.data || null);
     } catch (err) {
       console.error('Error fetching machines summary in Dashboard:', err);

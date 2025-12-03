@@ -13,7 +13,7 @@ import {
 
 const formatNumber = (n) => {
   if (!n) return '0';
-  return n.toLocaleString();
+  return n.toLocaleString('en-PK');
 };
 
 const DetailedDonationSummaryChart = ({ machinesSummary }) => {
@@ -120,3 +120,4 @@ const DetailedDonationSummaryChart = ({ machinesSummary }) => {
 };
 
 export default DetailedDonationSummaryChart;
+

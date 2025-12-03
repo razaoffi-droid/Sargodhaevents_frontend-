@@ -76,7 +76,8 @@ const DonationTypePieChart = ({ donations }) => {
             outerRadius="70%"
             paddingAngle={1}
             // show name and percent on slice
-            label={({ name, percent }) => `${name} ${percent.toFixed(0)}%`}
+            // label={({ name, percent }) => `${name} ${percent.toFixed(0)}%`}
+            label={({ name, percent }) => `${name} ${(percent).toFixed(1)}%`}
           >
             {displayData.map((entry, index) => (
               <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />
