@@ -11,58 +11,32 @@ import {
   LabelList,
 } from "recharts";
 
-// ----- DUMMY DATA (array of objects) -----
-const machineData = [
-  {
-    name: "USG Machine Aplio 400 Platinum (Refurb)",
-    targeted: 2000000,
-    collected: 2500000,
-  },
-  {
-    name: "X-Ray Machine EXO-50R (Toshiba Japan 630 mA)",
-    targeted: 3500000,
-    collected: 0,
-  },
-  {
-    name: "ECG 3 Channel",
-    targeted: 100000,
-    collected: 100000,
-  },
-  {
-    name: "OPG Veraview (Japan)",
-    targeted: 2000000,
-    collected: 0,
-  },
-  {
-    name: "CT Scan 64 Slices Toshiba (Japan) with Accessories",
-    targeted: 30000000,
-    collected: 5500000,
-  },
-  {
-    name: "0.4 Tesla Hitachi MRI (Refurb)",
-    targeted: 57500000,
-    collected: 5500000,
-  },
-  {
-    name: "ECHO Machine – Paolus Plus (Japan)",
-    targeted: 900000,
-    collected: 0,
-  },
-].map((item) => ({
-  ...item,
-  remaining: Math.max(item.targeted - item.collected, 0),
-}));
+const formatNumber = (n) => {
+  if (!n) return '0';
+  return n.toLocaleString();
+};
 
-const formatNumber = (n) => n.toLocaleString();
+const DetailedDonationSummaryChart = ({ machinesSummary }) => {
+  // Transform backend data into chart format
+  const machineData = (machinesSummary?.machines || []).map((machine) => ({
+    name: machine.machine || 'Unknown',
+    targeted: machine.requiredAmount || 0,
+    collected: machine.collectedAmount || 0,
+    remaining: Math.max(machine.remainingAmount || 0, 0),
+  }));
 
-const DetailedDonationSummaryChart = () => {
+  // If no data, show placeholder
+  const displayData = machineData.length > 0 ? machineData : [];
   return (
     <div
       style={{
         width: "100%",
-        height: 400,
+        height: 'clamp(300px, 80vw, 450px)',
         background: "linear-gradient(90deg,#2f2f2f,#4a4a4a)",
-        padding: 16,
+        padding: '12px',
+        borderRadius: '4px',
+        boxSizing: 'border-box',
+        overflowX: 'auto',
       }}
     >
       <h3
@@ -71,6 +45,7 @@ const DetailedDonationSummaryChart = () => {
           textAlign: "center",
           marginBottom: 8,
           letterSpacing: 1,
+          fontSize: 'clamp(14px, 4vw, 18px)',
         }}
       >
         Detailed Summary
@@ -78,21 +53,23 @@ const DetailedDonationSummaryChart = () => {
 
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
-          data={machineData}
-          margin={{ top: 20, right: 30, left: 40, bottom: 80 }}
+          data={displayData}
+          margin={{ top: 20, right: 20, left: 30, bottom: 60 }}
         >
           <CartesianGrid strokeDasharray="3 3" stroke="#777" />
           <XAxis
             dataKey="name"
             stroke="#fff"
             interval={0}
-            angle={-40}
+            angle={-45}
             textAnchor="end"
-            height={80}
+            height={60}
+            fontSize={11}
           />
           <YAxis
             stroke="#fff"
             tickFormatter={formatNumber}
+            fontSize={11}
           />
           <Tooltip
             formatter={(value) => formatNumber(value)}
@@ -100,10 +77,11 @@ const DetailedDonationSummaryChart = () => {
               backgroundColor: "#222",
               border: "none",
               color: "#fff",
+              fontSize: '12px',
             }}
           />
           <Legend
-            wrapperStyle={{ color: "#fff" }}
+            wrapperStyle={{ color: "#fff", fontSize: '12px' }}
           />
 
           {/* Targeted (Blue) */}
@@ -112,7 +90,7 @@ const DetailedDonationSummaryChart = () => {
               dataKey="targeted"
               position="top"
               formatter={formatNumber}
-              style={{ fill: "#fff", fontSize: 11 }}
+              style={{ fill: "#fff", fontSize: 'clamp(9px, 1.5vw, 11px)' }}
             />
           </Bar>
 
@@ -122,7 +100,7 @@ const DetailedDonationSummaryChart = () => {
               dataKey="collected"
               position="top"
               formatter={formatNumber}
-              style={{ fill: "#fff", fontSize: 11 }}
+              style={{ fill: "#fff", fontSize: 'clamp(9px, 1.5vw, 11px)' }}
             />
           </Bar>
 
@@ -132,7 +110,7 @@ const DetailedDonationSummaryChart = () => {
               dataKey="remaining"
               position="top"
               formatter={formatNumber}
-              style={{ fill: "#fff", fontSize: 11 }}
+              style={{ fill: "#fff", fontSize: 'clamp(9px, 1.5vw, 11px)' }}
             />
           </Bar>
         </BarChart>

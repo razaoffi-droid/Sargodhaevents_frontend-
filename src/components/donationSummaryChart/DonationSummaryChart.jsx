@@ -11,32 +11,41 @@ import {
   LabelList,
 } from "recharts";
 
-const data = [
-  { name: "Budgeted", value: 96000000 },
-  { name: "Received / Pledge", value: 13500000 },
-  { name: "Balance", value: 82500000 },
-];
+const formatNumber = (n) => {
+  if (!n) return '0';
+  return n.toLocaleString();
+};
 
-const formatNumber = (n) => n.toLocaleString(); // 96000000 -> "96,000,000"
+const DonationSummaryChart = ({ machinesSummary }) => {
+  // Calculate totals from machinesSummary
+  const totalRequiredAll = machinesSummary?.totalRequiredAll || 0;
+  const totalCollectedAll = machinesSummary?.totalCollectedAll || 0;
+  // clamp negative remaining to zero for display
+  const totalRemainingAll = Math.max(machinesSummary?.totalRemainingAll || 0, 0);
 
-const DonationSummaryChart = () => {
+  const data = [
+    { name: "Targeted", value: totalRequiredAll },
+    { name: "Collected", value: totalCollectedAll },
+    { name: "Remaining", value: totalRemainingAll },
+  ];
   return (
-    <div style={{ width: "100%", height: 300, background: "#3b3b3b", padding: 16, overflowX: "hidden" }}>
-      <h3 style={{ color: "#fff", textAlign: "center", marginBottom: 8 }}>
+    <div style={{ width: "100%", height: 'clamp(250px, 60vw, 350px)', background: "#3b3b3b", padding: '12px', overflowX: "hidden", borderRadius: '4px', boxSizing: 'border-box' }}>
+      <h3 style={{ color: "#fff", textAlign: "center", marginBottom: 8, fontSize: 'clamp(14px, 4vw, 18px)' }}>
         Total Donation Summary
       </h3>
 
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
+        <BarChart data={data} margin={{ top: 20, right: 20, left: 10, bottom: 20 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#777" />
-          <XAxis dataKey="name" stroke="#fff" />
+          <XAxis dataKey="name" stroke="#fff" fontSize={12} />
           <YAxis
             stroke="#fff"
             tickFormatter={formatNumber}
+            fontSize={12}
           />
           <Tooltip
             formatter={(value) => formatNumber(value)}
-            contentStyle={{ backgroundColor: "#222", border: "none", color: "#fff" }}
+            contentStyle={{ backgroundColor: "#222", border: "none", color: "#fff", fontSize: '12px' }}
           />
           {/* Bars */}
           <Bar dataKey="value" name="Amount" fill="#0074b8">
@@ -45,7 +54,7 @@ const DonationSummaryChart = () => {
               dataKey="value"
               position="top"
               formatter={formatNumber}
-              style={{ fill: "#fff", fontSize: 12, fontWeight: "bold" }}
+              style={{ fill: "#fff", fontSize: 'clamp(10px, 2vw, 12px)', fontWeight: "bold" }}
             />
           </Bar>
         </BarChart>

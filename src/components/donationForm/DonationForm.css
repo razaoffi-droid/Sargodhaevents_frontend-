@@ -132,13 +132,50 @@
   } */
   /* RESPONSIVE FIX FOR SMALL DEVICES */
 @media (max-width: 850px) {
-  .form-body {
-    flex-direction: column;
+  .wrapper {
+    padding: 10px;
   }
 
-  .wrapper {
-    padding: 0px;
+  .form-container {
+    width: 100%;
+    margin: 20px auto;
+    border: 2px solid #8e0034;
+    background: #c20047;
   }
+
+  .form-header {
+    background: linear-gradient(to right, #eeaac0, #c20047);
+    padding: 12px;
+    color: white;
+    display: flex;
+    justifyContent: space-between;
+    alignItems: center;
+    border: 1px solid black;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .header-logo {
+    width: 50px;
+  }
+
+  .form-header h2 {
+    margin: 0;
+    font-size: clamp(12px, 3vw, 15px);
+    font-weight: bold;
+    color: #000000;
+  }
+
+  .donation-form {
+    padding: 16px;
+  }
+
+  .form-body {
+    flex-direction: column;
+    gap: 20px;
+    color: white;
+  }
+
   .right-grid {
     grid-template-columns: 1fr; /* Make right grid single column */
     gap: 15px 0;
@@ -153,23 +190,64 @@
   .right-grid label {
     padding-left: 0;
     margin-top: 5px;
+    font-size: clamp(12px, 2.5vw, 14px);
   }
 
   .submit-btn {
     width: 100%; /* Make button full width */
     margin-left: 0; /* Remove fixed margin */
     margin-top: 15px;
-  }
-
-  .header-logo {
-    margin-top: 10px;
-    width: 50px; /* optional smaller logo on small devices */
+    padding: 12px;
+    font-size: 16px;
   }
 
   input,
   select,
   textarea {
-   width: 100%; /* Ensure all inputs are full width */
+    width: 100%; /* Ensure all inputs are full width */
+    padding: 8px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrapper {
+    padding: 5px;
+  }
+
+  .form-container {
+    width: 100%;
+    margin: 10px auto;
+    padding: 0;
+  }
+
+  .form-header h2 {
+    font-size: 12px;
+  }
+
+  .donation-form {
+    padding: 10px;
+  }
+
+  .form-body {
+    gap: 15px;
+  }
+
+  .left-column,
+  .right-grid {
+    gap: 10px 0;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  .submit-btn {
+    font-size: 14px;
+    padding: 10px;
   }
 }
 
